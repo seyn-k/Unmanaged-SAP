@@ -1,0 +1,5 @@
+@EndUserText.label: 'Sales Service Definition'
+define service ZUI_HDR_A119 {
+  expose ZC_HDR_A119;
+  expose ZC_ITM_A119;
+}

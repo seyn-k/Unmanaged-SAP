@@ -1,0 +1,76 @@
+unmanaged implementation in class zbp_i_a119 unique;
+strict (2);
+with draft;
+
+define behavior for ZI_HDR_A119 alias SalesOrderHdr
+implementation in class zbp_hdr_a119 unique
+draft table zhdr_d_a119
+lock master total etag LocalLastChangedAt
+authorization master (instance)
+etag master LocalLastChangedAt
+{
+  create (authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  draft action Activate optimized;
+  draft action Discard;
+  static action uploadExcel deep parameter ZABS_EXCEL_A119 result [0..1] $self;
+
+  field (mandatory: create) SalesDocument;
+  field (readonly: update) SalesDocument;
+  field (readonly) LocalLastChangedAt;
+
+  association _salesitem { create; with draft; }
+
+  mapping for ZHDR_A119
+  {
+    SalesDocument = salesdocument;
+    SalesDocumentType = salesdocumenttype;
+    OrderReason = orderreason;
+    SalesOrganization = salesorganization;
+    DistributionChannel = distributionchannel;
+    Division = division;
+    SalesOffice = salesoffice;
+    SalesGroup = salesgroup;
+    NetPrice = netprice;
+    Currency = currency;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_ITM_A119 alias SalesOrderItm
+implementation in class zbp_itm_a119 unique
+draft table zitm_d_a119
+lock dependent by _salesHeader
+authorization dependent by _salesHeader
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field (readonly: update, mandatory: create) SalesItemnumber;
+  field (readonly) SalesDocument;
+
+  association _salesHeader { with draft; }
+
+  mapping for ZITM_A119
+  {
+    SalesDocument = salesdocument;
+    SalesItemnumber = salesitemnumber;
+    Material = material;
+    Plant = plant;
+    Quantity = quantity;
+    Quantityunits = quantityunits;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
